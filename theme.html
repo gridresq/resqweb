@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GridResQ — Sample UI Theme</title>
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-surface: #111827;
+      --bg-elevated: #1e293b;
+      --border-subtle: #334155;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #6366f1;
+      --status-reported: #f59e0b;
+      --status-review: #3b82f6;
+      --status-confirmed: #ef4444;
+      --status-resolved: #10b981;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: #0b1120;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--accent-blue);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-elevated);
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .pill-reported {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--status-reported);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .pill-review {
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--status-review);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+
+    .pill-confirmed {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--status-confirmed);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .pill-resolved {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--status-resolved);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .meta {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .score-bar-wrap {
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .score-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-indigo));
+    }
+
+    .score-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .urgent-banner {
+      margin-top: 0.9rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      background: rgba(239, 68, 68, 0.12);
+      border-left: 3px solid var(--status-confirmed);
+      font-size: 0.8rem;
+      color: #fca5a5;
+    }
+
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .swatch {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .swatch-color {
+      height: 36px;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">GQ</div>
+        <div>
+          <h1>Grid<span>ResQ</span> UI Theme</h1>
+          <p style="font-size: 0.8rem; color: var(--text-secondary);">Citizen-Centric Power Outage &amp; Incident Clustering Design System</p>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline">Staff Dashboard</button>
+        <button class="btn btn-primary">+ Report Outage</button>
+      </div>
+    </header>
+
+    <div class="section-title">Incident Status Cards &amp; Confidence Scoring</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Cluster #101 — Saravanampatti</span>
+          <span class="pill pill-confirmed">Utility-Confirmed</span>
+        </div>
+        <p class="meta">19 citizen reports grouped via DBSCAN &bull; Feeder 11kV-North</p>
+        <div class="score-label">
+          <span>Confidence Score</span>
+          <strong>0.80 / 1.00</strong>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar" style="width: 80%;"></div>
+        </div>
+        <div class="urgent-banner">
+          &#9888; 2 Urgent Flags: Home medical equipment reported
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Cluster #102 — Peelamedu</span>
+          <span class="pill pill-review">Under Review</span>
+        </div>
+        <p class="meta">9 citizen reports grouped via DBSCAN &bull; Radius 0.5 km</p>
+        <div class="score-label">
+          <span>Confidence Score</span>
+          <strong>0.58 / 1.00</strong>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar" style="width: 58%;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Cluster #098 — Gandhipuram</span>
+          <span class="pill pill-resolved">Resolved</span>
+        </div>
+        <p class="meta">14 reports merged &bull; Power restored at 18:40 IST</p>
+        <div class="score-label">
+          <span>Confidence Score</span>
+          <strong>0.92 / 1.00</strong>
+        </div>
+        <div class="score-bar-wrap">
+          <div class="score-bar" style="width: 92%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">Theme Color Tokens</div>
+    <div class="swatches">
+      <div class="swatch">
+        <div class="swatch-color" style="background: #0b1120; border: 1px solid #334155;"></div>
+        <strong>--bg-primary</strong><br /><span style="color: var(--text-secondary);">#0B1120</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #38bdf8;"></div>
+        <strong>--accent-blue</strong><br /><span style="color: var(--text-secondary);">#38BDF8</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #f59e0b;"></div>
+        <strong>Reported</strong><br /><span style="color: var(--text-secondary);">#F59E0B</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #3b82f6;"></div>
+        <strong>Under Review</strong><br /><span style="color: var(--text-secondary);">#3B82F6</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #ef4444;"></div>
+        <strong>Confirmed</strong><br /><span style="color: var(--text-secondary);">#EF4444</span>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background: #10b981;"></div>
+        <strong>Resolved</strong><br /><span style="color: var(--text-secondary);">#10B981</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
